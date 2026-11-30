@@ -9,47 +9,43 @@ class Solution {
     // must contain exactly c−1 edges (so it has to be a
     // tree). If there are c or more edges, the component
     // surely contains a cycle
-    
-    // Note- It is valid for only undirected graphs
-    
     int v = adj.size();
 
     boolean[] visited = new boolean[v];
-
     for (int i = 0; i < v; i++) {
-
       if (!visited[i]) {
+        if(bfs(i, adj, visited)) return true;
+      }
+    }
+    return false;
+  }
 
-        Queue<Integer> q = new LinkedList<>();
-        q.add(i);
-        visited[i] = true;
+  private boolean bfs(int i, ArrayList<ArrayList<Integer>> adj,
+                      boolean[] visited) {
+    Queue<Integer> q = new LinkedList<>();
+    q.add(i);
+    visited[i] = true;
 
-        int nodes = 0;
-        int degree = 0;
+    int nodes = 0;
+    int degree = 0;
 
-        while (!q.isEmpty()) {
+    while (!q.isEmpty()) {
 
-          int curr = q.poll();
-          nodes++;
+      int curr = q.poll();
+      nodes++;
 
-          degree += adj.get(curr).size();
+      degree += adj.get(curr).size();
 
-          for (int neighbour : adj.get(curr)) {
-            if (!visited[neighbour]) {
-              visited[neighbour] = true;
-              q.add(neighbour);
-            }
-          }
-        }
-
-        int edges = degree / 2;
-
-        if (edges >= nodes) {
-          return true;
+      for (int neighbour : adj.get(curr)) {
+        if (!visited[neighbour]) {
+          visited[neighbour] = true;
+          q.add(neighbour);
         }
       }
     }
 
-    return false;
+    int edges = degree / 2;
+
+    return (edges >= nodes);
+    }
   }
-}
