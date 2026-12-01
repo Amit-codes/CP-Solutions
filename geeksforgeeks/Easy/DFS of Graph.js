@@ -8,9 +8,9 @@ class Solution {
         
     }
     
-    
     void DFS(int source,boolean[] visited,ArrayList<ArrayList<Integer>> adj
     , ArrayList<Integer> list){
+        if(visited[source]) return ;
         
         visited[source]=true;
         list.add(source);
