@@ -9,14 +9,13 @@ public class Main {
     static int[] dx = { -1, 1, 0, 0 };
     static int[] dy = { 0, 0, -1, 1 };
 
-    // U, D, L, R
     static char[] dir = { 'U', 'D', 'L', 'R' };
 
     static char[][] parent;
 
     static boolean bfs(int sx, int sy) {
 
-        Queue<int[]> q = new LinkedList<>();
+        Queue<int[]> q = new ArrayDeque<>();
 
         q.offer(new int[] { sx, sy });
         vis[sx][sy] = true;
@@ -33,24 +32,18 @@ public class Main {
             }
 
             for (int k = 0; k < 4; k++) {
-
                 int nx = x + dx[k];
                 int ny = y + dy[k];
 
-                if (nx >= 0 && ny >= 0 &&
-                        nx < n && ny < m &&
-                        !vis[nx][ny] &&
+                if (nx >= 0 && ny >= 0 && nx < n && ny < m && !vis[nx][ny] &&
                         grid[nx][ny] != '#') {
 
                     vis[nx][ny] = true;
-
                     parent[nx][ny] = dir[k];
-
                     q.offer(new int[] { nx, ny });
                 }
             }
         }
-
         return false;
     }
 
@@ -95,6 +88,12 @@ public class Main {
 
         int x = ex;
         int y = ey;
+
+        // 4 4
+        // ####
+        // #..B
+        // #..#
+        // #A.#
 
         while (x != sx || y != sy) {
 
