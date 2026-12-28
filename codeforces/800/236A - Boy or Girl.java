@@ -6,11 +6,16 @@ public class Q236A {
         Scanner sc=new Scanner(System.in);
         String str=sc.next();
 
-        Set<Character> set=new HashSet<>();
+
+        int[] freq=new int[26];
         for(char c:str.toCharArray()){
-            set.add(c);
+            freq[c-'a']++;
         }
-        if(set.size()%2==0) System.out.println("CHAT WITH HER!");
+        int distinct=0;
+        for(int i:freq){
+            if(i>0) distinct++;
+        }
+        if(distinct%2==0) System.out.println("CHAT WITH HER!");
         else System.out.println("IGNORE HIM!");
     }
 }
